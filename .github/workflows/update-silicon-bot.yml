@@ -1,0 +1,47 @@
+name: Update Silicon-Bot IC Contribution Graph
+
+on:
+  schedule:
+    # Auto-updates daily at 00:00 UTC (07:00 Vietnam time)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/generate_silicon_bot.py"
+      - ".github/workflows/update-silicon-bot.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-silicon-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout profile repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate animated Silicon-Bot IC Contribution SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: |
+          python scripts/generate_silicon_bot.py --output assets/silicon-bot-contrib.svg
+
+      - name: Commit and push updated SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/silicon-bot-contrib.svg
+          if git diff --staged --quiet; then
+            echo "No changes to Silicon-Bot SVG."
+          else
+            git commit -m "chore(profile): update Silicon-Bot IC contribution graph"
+            git push
+          fi
