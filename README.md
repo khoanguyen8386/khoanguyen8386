@@ -29,10 +29,15 @@
 </p>
 
 ### 🚀 Featured Hardware Projects
-| Project Name | Architecture Overview | Technologies / Board | View Details |
-| :--- | :--- | :--- | :--- |
-| **[32-Bit MIPS32 & AMBA 3 Mini-SoC]** | Complete 32-bit RISC SoC featuring a single-cycle MIPS32 core with hardware interrupts (`EPC`/`ERET`), two-tier AMBA 3 AHB-Lite & APB3 bus fabric, dual-port SRAM, 4 peripherals (GPIO, Timer, UART, Clock Gating), hardware BCD engine, and 16×2 LCD controller. | Verilog HDL, Quartus Prime, Terasic DE2-115 (Cyclone IV E) | [👉 View RTL & Live Demo](https://github.com/khoanguyen8386/Project-Mini-SoC-CPU-bus-bridge-and-peripherals) |
-| **DSD-FPGA: Pipelined MIPS & RISC-V (`RV32I`) Suite** *(Active)* | Progressive 8-lab RTL-to-FPGA series culminating in Single-Cycle, Multi-Cycle (15-state FSM), and **5-Stage Pipelined MIPS & RISC-V (`RV32I` + `bne`/`jalr`)** cores with full forwarding/stall/flush hazard units, Python golden models (`200` constrained-random programs, `avg CPI 1.112`), and **100% mutation fault coverage** (`9/9` MIPS, `18/18` RISC-V). Synthesized on DE2-115 up to `250.25 MHz` (`TNS = 0 ns`). | Verilog-2005, VHDL-2008, Quartus Prime 20.1, Icarus Verilog, ModelSim, Terasic DE2-115 (`EP4CE115F29C7`) | [👉 View RTL & Progress](https://github.com/khoanguyen8386/DSD-FPGA) |
+
+| Project Name | Architecture & Verification Highlights | Technologies / Board | View Details |
+| :--- | :--- | :--- | :---: |
+| **32-Bit MIPS32 & AMBA 3 Mini-SoC** | Complete 32-bit RISC SoC featuring a single-cycle MIPS32 core with hardware interrupts (`EPC` / `ERET`), two-tier **AMBA 3 AHB-Lite & APB3** bus fabric, dual-port SRAM, 4 peripherals (GPIO, Timer, UART, Clock Gating), hardware BCD engine, and 16×2 LCD controller. | Verilog HDL, Quartus Prime, Terasic DE2-115 (`EP4CE115F29C7`) | [👉 View RTL & Live Demo](THAY_LINK_REPO_MINI_SOC_CUA_BAN) |
+| **5-Stage Pipelined RISC-V (`RV32I`) Processor** | Full `IF/ID/EX/MEM/WB` RV32I core + `bne`/`jalr` extensions, EX/MEM/WB forwarding & load-use/control hazard unit. Verified via **`200` constrained-random programs** (`11,294` inst, `avg CPI 1.112`) and **`18/18` (100%) RTL mutants killed**. Synthesized at **`250.25 MHz`** (`3,657 LEs`, `TNS = 0 ns`). | Verilog-2005, Quartus Prime 20.1, Icarus Verilog, Python Golden Model, DE2-115 (`EP4CE115F29C7`) | [👉 View RTL & CI](https://github.com/khoanguyen8386/RISCV-RV32I-Pipelined-FPGA) |
+| **5-Stage Pipelined MIPS32 CPU** | Pipelined MIPS32 (`2.82×` cycle speedup over multi-cycle) with EX/ID forwarding, load-use & branch stalls, early Decode branch, and **`9/9` automated fault-injection coverage**. Synthesized at **`237.14 MHz`** (`2,969 LEs`, `TNS = 0 ns`). | Verilog-2005, Quartus Prime 20.1, Icarus Verilog, GTKWave, DE2-115 (`EP4CE115F29C7`) | [👉 View RTL & CI](https://github.com/khoanguyen8386/MIPS32-Pipelined-CPU) |
+| **32-Bit Multi-Cycle MIPS Processor** | Resource-sharing MIPS32 core with unified memory & shared ALU driven by a **`12 → 15-state` Moore FSM** (`bne`/`ori` at `+14 LEs`), **`100%` FSM coverage**, and **`4/4` mutation tests**. Synthesized at **`237.53 MHz`** (`4,932` / `4,946 LEs`). | Verilog-2005, Quartus Prime 20.1, Icarus Verilog, DE2-115 (`EP4CE115F29C7`) | [👉 View RTL & CI](https://github.com/khoanguyen8386/MIPS32-MultiCycle-FPGA) |
+
+> 📚 **Foundational RTL & Mixed-HDL Series:** See [**`DSD-FPGA`**](https://github.com/khoanguyen8386/DSD-FPGA) for combinational logic, VHDL-2008 sequential systems, 53 gate-level circuits (`58/58` TBs), and Single-Cycle MIPS32 + MMIO (`Labs 01–05`).
 
 ### Live IC Contribution Die
 
